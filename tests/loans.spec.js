@@ -11,7 +11,7 @@ const loanCases = [
   },
   {
     id: 'LOAN-02',
-    description: 'denies a loan with a down payment more, then balance',
+    description: 'denies a loan when the down payment is bigger than the balance',
     amount: 1000,
     downPayment: 10000,
     status: 'Denied',
@@ -19,7 +19,7 @@ const loanCases = [
   },
   {
     id: 'LOAN-03',
-    description: 'denies a loan with big amount',
+    description: 'denies a loan that is too big for the available funds',
     amount: 100000,
     downPayment: 10,
     status: 'Denied',
@@ -28,7 +28,7 @@ const loanCases = [
 ];
 
 for (const testCase of loanCases) {
-  test(`${testCase.id}:${testCase.description}`, async ({
+  test(`${testCase.id}: ${testCase.description}`, async ({
     loggedInCustomer,
     accountsOverviewPage,
     requestLoanPage,
